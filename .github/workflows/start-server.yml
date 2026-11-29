@@ -484,6 +484,30 @@ jobs:
             done
           done
 
+      - name: Enable Dynamax anywhere (Mega Showdown config)
+        if: github.event.inputs.modpack != 'vanilla'
+        run: |
+          FILES=$(find server/config -type f -ipath '*mega*showdown*' | head -n 20)
+          if [ -z "$FILES" ]; then
+            echo "::warning::No Mega Showdown config files found under server/config."
+            find server/config -maxdepth 2 | head -n 50
+            exit 0
+          fi
+          APPLIED=false
+          for f in $FILES; do
+            if grep -qiE '"dynamax_?anywhere"' "$f"; then
+              sed -Ei 's/("dynamax_?anywhere"[[:space:]]*:[[:space:]]*)false/\1true/I' "$f"
+              echo "Patched $f:"
+              grep -iE 'dynamax_?anywhere' "$f"
+              APPLIED=true
+            fi
+          done
+          if [ "$APPLIED" != "true" ]; then
+            echo "::warning::No 'dynamax anywhere' key found. Files checked:"
+            echo "$FILES"
+            for f in $FILES; do grep -i 'dynamax' "$f" || true; done
+          fi
+
       - name: Install plugins (Paper)
         if: steps.modpack_meta.outputs.source_type == 'paper'
         env:
