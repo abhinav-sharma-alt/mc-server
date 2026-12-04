@@ -17,6 +17,6 @@
   "gamemode": "survival",
   "hardcore": "false",
   "mc_version": "1.21.1",
-  "extra_mods": "athena-ctm,fusion-connected-textures",
+  "extra_mods": "athena-ctm,fusion-connected-textures,cobblemon-spawn-notification",
   "remove_mods": ""
 }
